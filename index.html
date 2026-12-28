@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>115 智慧雨林人才計畫｜長照 AIoT 展示</title>
+<meta name="description" content="115 智慧雨林人才計畫 18 個長照 AIoT 主題展示與 APK／EXE 下載。">
+<style>
+:root{--bg:#0f1a14;--card:#182820;--ink:#e8f2ec;--muted:#9db8a8;--accent:#4ade80;--line:#2a4034}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{padding:3rem 1.25rem 2rem;text-align:center;background:linear-gradient(160deg,#123324,#0f1a14)}
+header h1{margin:.2rem 0;font-size:clamp(1.6rem,4vw,2.6rem)}header p{color:var(--muted);max-width:42rem;margin:.5rem auto}
+.btn{display:inline-block;margin:.4rem;padding:.7rem 1.4rem;border-radius:999px;background:var(--accent);color:#06280f;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+main{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h2{border-left:4px solid var(--accent);padding-left:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
+.card .tag{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.05em}
+.card h3{margin:.3rem 0;font-size:1.05rem}.card p{color:var(--muted);margin:.3rem 0;font-size:.95rem}
+.badge{display:inline-block;font-size:.78rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-top:.4rem}
+.note{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem;color:var(--muted)}
+code{background:#0a120d;padding:.15rem .4rem;border-radius:.35rem;color:var(--accent);word-break:break-all}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div>🌿 115 智慧雨林人才計畫</div>
+  <h1>長照 AIoT 十八主題展示</h1>
+  <p>照顧紀錄、活動設計、感測警示與復健遊戲——18 個主題各有儀表板、Android APK 與 Windows EXE。展示資料為模擬情境，實際照護判斷請以專業人員評估為準。</p>
+  <a class="btn" href="https://github.com/tsengmo/rainforest-showcase/releases/latest">下載最新版 APK／EXE</a>
+  <a class="btn ghost" href="https://github.com/tsengmo/rainforest-showcase/releases">所有版本</a>
+</header>
+<main>
+  <h2>十八個主題</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2>下載與驗證</h2>
+  <div class="note">
+    <p>APK／EXE 從上方 Release 下載，每個檔案附 SHA-256 校驗碼（<code>SHA256SUMS.txt</code>）。Windows PowerShell 比對：</p>
+    <p><code>Get-FileHash .\檔案名稱 -Algorithm SHA256</code></p>
+    <p>未簽章程式首次執行可能出現 SmartScreen 警告，確認校驗碼相符後選「其他資訊 → 仍要執行」。</p>
+  </div>
+
+  <h2>驗證狀態（誠實標示）</h2>
+  <div class="note">
+    <p>18 主題儀表板、APK、EXE 已完成連結與檔案完整性驗證（2026-12-28）。感測類主題（T7 智慧水杯、T9 RFID、T12 PIR 感測）中，T12/E 組 PIR 為實體硬體，其餘感測情境以模擬資料展示；韌體未逐一實機驗證的主題會在卡片上標示「模擬展示」。</p>
+  </div>
+</main>
+<footer>115 智慧雨林人才計畫 · 樹德科技大學 · 展示頁（原始碼與計畫文件為私人保存）</footer>
+<script>
+const topics=[
+["T1","一次輸入多處輸出照顧紀錄助理","一筆照顧紀錄輸入，自動產出多種格式輸出。","儀表板＋APK＋EXE"],
+["T2","活動教案產生器","依長者能力產生團體活動教案。","模擬展示"],
+["T3","照片篩選與人臉模糊","活動照片自動篩選，人臉隱私模糊處理。","模擬展示"],
+["T4","照顧計畫評估知識庫","照顧計畫評估查詢與知識整理。","模擬展示"],
+["T5","SBAR 交班助理","SBAR 格式交班紀錄整理。","模擬展示"],
+["T6","多語言照顧助理","多語言溝通輔助照顧現場。","模擬展示"],
+["T7","智慧飲水杯","飲水量感測與提醒。","模擬展示"],
+["T8","一鍵事件紀錄器","照顧事件一鍵記錄與彙整。","模擬展示"],
+["T9","RFID 點名與跌倒警示","RFID 出席點名，跌倒事件警示。","模擬展示"],
+["T10","姿勢提醒","久坐與姿勢提醒。","模擬展示"],
+["T11","Muscle Training Game","踏步復健遊戲，IPITEx 2027。","儀表板＋APK＋EXE"],
+["T12","社區獨居關懷感測","PIR 非影像活動感測，獨居關懷。","實體 PIR 硬體"],
+["T13","量測儀表板與報告","量測數據儀表板與報告產出。","模擬展示"],
+["A組","照顧紀錄與交班","紀錄與交班整合流程。","模擬展示"],
+["B組","飲水與如廁追蹤","飲水、如廁紀錄追蹤。","模擬展示"],
+["C組","踏步復健報告","踏步復健數據報告。","模擬展示"],
+["D組","評估知識與教案","評估知識庫與教案整合。","模擬展示"],
+["E組","T12 社區獨居與偽獨居關懷儀表板（PIR 版）","PIR 感測關懷儀表板。","實體 PIR 硬體"],
+];
+document.getElementById("grid").innerHTML=topics.map(t=>
+`<article class="card"><div class="tag">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="badge">${t[3]}</span></article>`).join("");
+</script>
+</body>
+</html>
