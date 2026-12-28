@@ -18,6 +18,8 @@ h2{border-left:4px solid var(--accent);padding-left:.6rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
 .card .tag{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.05em}
 .card h3{margin:.3rem 0;font-size:1.05rem}.card p{color:var(--muted);margin:.3rem 0;font-size:.95rem}
+.card{cursor:pointer;transition:transform .15s,border-color .15s}.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none}.card .more{color:var(--accent);font-size:.9rem;font-weight:700;margin-top:.6rem}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:1.2rem;max-width:38rem;width:calc(100% - 2rem);padding:1.6rem}dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:.3rem 0;font-size:1.3rem}dialog ul{color:var(--muted);padding-left:1.2rem}dialog .close{float:right;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:2.2rem;height:2.2rem;cursor:pointer;font-size:1rem}
 .badge{display:inline-block;font-size:.78rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-top:.4rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem;color:var(--muted)}
 code{background:#0a120d;padding:.15rem .4rem;border-radius:.35rem;color:var(--accent);word-break:break-all}
@@ -48,30 +50,51 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
     <p>18 主題儀表板、APK、EXE 已完成連結與檔案完整性驗證（2026-12-28）。感測類主題（T7 智慧秤重杯墊、T9 RFID、T12 PIR 感測）中，T12/E 組 PIR 為實體硬體，其餘感測情境以模擬資料展示；韌體未逐一實機驗證的主題會在卡片上標示「模擬展示」。</p>
   </div>
 </main>
+<dialog id="detail" aria-labelledby="dTitle"><button class="close" id="dClose" aria-label="關閉">✕</button><div class="tag" id="dTag" style="color:var(--accent);font-weight:700"></div><h3 id="dTitle"></h3><p id="dDesc" style="color:var(--muted)"></p><ul id="dFeat"></ul><p><span class="badge" id="dBadge"></span></p><p><a class="btn" href="https://github.com/tsengmo/rainforest-showcase/releases/latest">下載 APK／EXE</a></p><p style="color:var(--muted);font-size:.9rem">儀表板與程式包在工具集 APK／EXE 內開啟；展示資料為模擬情境，實際照護判斷請以專業人員評估為準。</p></dialog>
 <footer>115 智慧雨林人才計畫 · 樹德科技大學 · 展示頁（原始碼與計畫文件為私人保存）</footer>
 <script>
 const topics=[
-["T1","一次輸入多處輸出照顧紀錄助理","一筆照顧紀錄輸入，自動產出照顧日誌、護理紀錄、交班事項三份草稿。","儀表板＋APK＋EXE"],
-["T2","活動紀錄草擬與分級活動教案生成","依長輩功能分級生成三段式活動教案與活動紀錄草稿。","模擬展示"],
-["T3","活動照片初篩與臉部遮蔽","活動照片分組初篩、剔除模糊重複，臉部遮蔽保護肖像權。","模擬展示"],
-["T4","照顧計畫草擬與評鑑指標知識庫","評鑑指標比對歸檔、評估到期預警、照顧計畫草擬。","模擬展示"],
-["T5","結構化交班摘要與家屬訊息草擬（SBAR 交班助手）","過濾洗版訊息，整理 SBAR 四段式交班摘要。","模擬展示"],
-["T6","新進與外籍照服員多語照顧知識助理","中、印尼、越三語 SOP 問答與照顧紀錄轉譯草稿。","模擬展示"],
-["T7","智慧秤重杯墊：飲水量自動紀錄","ESP32＋HX711 杯墊秤重，自動累計飲水量。","模擬展示"],
-["T8","一鍵事件紀錄器","旋鈕選長輩、按鍵記錄如廁進食突發事件，MQTT 上傳。","模擬展示"],
-["T9","刷卡出勤與上下車防跌提醒","RFID 刷卡出勤，上下車防跌提醒。","模擬展示"],
-["T10","彎腰姿勢提醒","照服員腰帶感測彎腰角度，震動提醒護腰。","模擬展示"],
-["T11","踏階復健遊戲（Muscle Training Game）","ESP32 四肢力感測爬階遊戲，坐姿施力訓練。","儀表板＋APK＋EXE"],
-["T12","社區獨居長輩非影像活動感測","PIR 非影像感測居家活動，長時間無活動關懷警示。","實體 PIR 硬體"],
-["T13","量測完成看板與統計白話報告","量測完成看板、異常待複測標示、白話成效報告。","模擬展示"],
-["A組","T1+T5：照顧紀錄與交班助理","照顧紀錄與 SBAR 交班整合流程。","模擬展示"],
-["B組","T7+T8 飲水與如廁一鍵紀錄","飲水達成率、如廁進食次數彙整儀表板。","模擬展示"],
-["C組","踏階復健遊戲＋T13 成效報告","復健遊戲成績結合統計白話成效報告。","模擬展示"],
-["D組","T4＋T2 評鑑知識庫與活動教案整合管線","教案產出自動標註評鑑指標與歸檔建議。","模擬展示"],
-["E組","T12 社區獨居與偽獨居活動感測及訪視系統","PIR 活動感測警示與志工訪視紀錄草擬。","實體 PIR 硬體"],
+["T1","一次輸入多處輸出照顧紀錄助理","一筆照顧紀錄輸入，自動產出照顧日誌、護理紀錄、交班事項三份草稿。","儀表板＋APK＋EXE",["單次輸入、三份草稿同步產出","管理者確認後才定稿","減少重複抄寫與漏記"]],
+["T2","活動紀錄草擬與分級活動教案生成","依長輩功能分級生成三段式活動教案與活動紀錄草稿。","模擬展示",["依功能分級調整難度","暖身／主活動／緩和三段式","活動後紀錄草稿"]],
+["T3","活動照片初篩與臉部遮蔽","活動照片分組初篩、剔除模糊重複，臉部遮蔽保護肖像權。","模擬展示",["模糊與重複照片剔除","依活動分組","臉部遮蔽保護肖像"]],
+["T4","照顧計畫草擬與評鑑指標知識庫","評鑑指標比對歸檔、評估到期預警、照顧計畫草擬。","模擬展示",["評鑑指標比對歸檔","評估到期預警","照顧計畫草擬"]],
+["T5","結構化交班摘要與家屬訊息草擬（SBAR 交班助手）","過濾洗版訊息，整理 SBAR 四段式交班摘要。","模擬展示",["SBAR 四段式摘要","洗版訊息過濾","家屬訊息草擬"]],
+["T6","新進與外籍照服員多語照顧知識助理","中、印尼、越三語 SOP 問答與照顧紀錄轉譯草稿。","模擬展示",["中／印尼／越三語","SOP 問答","紀錄轉譯草稿"]],
+["T7","智慧秤重杯墊：飲水量自動紀錄","ESP32＋HX711 杯墊秤重，自動累計飲水量。","模擬展示",["ESP32＋HX711 秤重","飲水量自動累計","未達標提醒"]],
+["T8","一鍵事件紀錄器","旋鈕選長輩、按鍵記錄如廁進食突發事件，MQTT 上傳。","模擬展示",["旋鈕選長輩","一鍵記錄事件","MQTT 即時上傳"]],
+["T9","刷卡出勤與上下車防跌提醒","RFID 刷卡出勤，上下車防跌提醒。","模擬展示",["RFID 刷卡出勤","上下車防跌提醒","未刷卡異常提示"]],
+["T10","彎腰姿勢提醒","照服員腰帶感測彎腰角度，震動提醒護腰。","模擬展示",["彎腰角度感測","震動護腰提醒","姿勢統計"]],
+["T11","踏階復健遊戲（Muscle Training Game）","ESP32 四肢力感測爬階遊戲，坐姿施力訓練。","儀表板＋APK＋EXE",["四肢力感測","輕／中／重力道模式","中／英雙語介面","成績紀錄"]],
+["T12","社區獨居長輩非影像活動感測","PIR 非影像感測居家活動，長時間無活動關懷警示。","實體 PIR 硬體",["PIR 非影像感測","長時間無活動警示","保護隱私不拍影像"]],
+["T13","量測完成看板與統計白話報告","量測完成看板、異常待複測標示、白話成效報告。","模擬展示",["量測完成看板","異常待複測標示","白話成效報告"]],
+["A組","T1+T5：照顧紀錄與交班助理","照顧紀錄與 SBAR 交班整合流程。","模擬展示",["紀錄到交班一條龍","SBAR 摘要自動產出"]],
+["B組","T7+T8 飲水與如廁一鍵紀錄","飲水達成率、如廁進食次數彙整儀表板。","模擬展示",["飲水達成率","如廁進食次數彙整"]],
+["C組","踏階復健遊戲＋T13 成效報告","復健遊戲成績結合統計白話成效報告。","模擬展示",["遊戲成績彙整","白話成效報告"]],
+["D組","T4＋T2 評鑑知識庫與活動教案整合管線","教案產出自動標註評鑑指標與歸檔建議。","模擬展示",["教案自動標註指標","歸檔建議"]],
+["E組","T12 社區獨居與偽獨居活動感測及訪視系統","PIR 活動感測警示與志工訪視紀錄草擬。","實體 PIR 硬體",["PIR 活動警示","志工訪視紀錄草擬"]],
 ];
-document.getElementById("grid").innerHTML=topics.map(t=>
-`<article class="card"><div class="tag">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="badge">${t[3]}</span></article>`).join("");
+const grid=document.getElementById("grid");
+grid.innerHTML=topics.map((t,i)=>
+`<article class="card" tabindex="0" role="button" data-i="${i}" aria-label="查看 ${t[0]} 詳情"><div class="tag">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="badge">${t[3]}</span><div class="more">查看詳情 →</div></article>`).join("");
+const dlg=document.getElementById("detail");
+function openDetail(i){
+  const t=topics[i]; if(!t) return;
+  document.getElementById("dTag").textContent=t[0];
+  document.getElementById("dTitle").textContent=t[1];
+  document.getElementById("dDesc").textContent=t[2];
+  document.getElementById("dFeat").innerHTML=t[4].map(f=>`<li>${f}</li>`).join("");
+  document.getElementById("dBadge").textContent=t[3];
+  history.replaceState(null,"","#"+encodeURIComponent(t[0]));
+  if(!dlg.open) dlg.showModal();
+}
+grid.addEventListener("click",e=>{const c=e.target.closest(".card"); if(c) openDetail(+c.dataset.i);});
+grid.addEventListener("keydown",e=>{const c=e.target.closest(".card"); if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openDetail(+c.dataset.i);}});
+document.getElementById("dClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg) dlg.close();});
+dlg.addEventListener("close",()=>history.replaceState(null,"",location.pathname));
+const h=decodeURIComponent(location.hash.slice(1));
+const hi=topics.findIndex(t=>t[0]===h);
+if(hi>=0) openDetail(hi);
 </script>
 </body>
 </html>
