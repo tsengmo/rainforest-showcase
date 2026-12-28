@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
     <p>18 主題儀表板、APK、EXE 已完成連結與檔案完整性驗證（2026-12-28）。感測類主題（T7 智慧秤重杯墊、T9 RFID、T12 PIR 感測）中，T12/E 組 PIR 為實體硬體，其餘感測情境以模擬資料展示；韌體未逐一實機驗證的主題會在卡片上標示「模擬展示」。</p>
   </div>
 </main>
-<dialog id="detail" aria-labelledby="dTitle"><button class="close" id="dClose" aria-label="關閉">✕</button><div class="tag" id="dTag" style="color:var(--accent);font-weight:700"></div><h3 id="dTitle"></h3><p id="dDesc" style="color:var(--muted)"></p><ul id="dFeat"></ul><p><span class="badge" id="dBadge"></span></p><p><a class="btn" id="dDash" href="topics/t1/">開啟網頁儀表板</a> <a class="btn ghost" id="dDl" href="#">下載本組 APK／EXE</a></p><p style="color:var(--muted);font-size:.9rem">網頁儀表板為模擬展示，可直接操作；展示資料為模擬情境，實際照護判斷請以專業人員評估為準。</p></dialog>
+<dialog id="detail" aria-labelledby="dTitle"><button class="close" id="dClose" aria-label="關閉">✕</button><div class="tag" id="dTag" style="color:var(--accent);font-weight:700"></div><h3 id="dTitle"></h3><p id="dDesc" style="color:var(--muted)"></p><ul id="dFeat"></ul><p><span class="badge" id="dBadge"></span></p><p><a class="btn" id="dDash" href="topics/t1/">開啟網頁儀表板</a> <a class="btn ghost" id="dApk" href="#">下載本組 APK</a> <a class="btn ghost" id="dExe" href="#">下載本組 EXE</a></p><p style="color:var(--muted);font-size:.9rem">網頁儀表板為模擬展示，可直接操作；展示資料為模擬情境，實際照護判斷請以專業人員評估為準。</p></dialog>
 <footer>115 智慧雨林人才計畫 · 樹德科技大學 · 展示頁（原始碼與計畫文件為私人保存）</footer>
 <script>
 const REPOS={"T1": "t1-care-record-assistant", "T2": "t2-activity-lesson-generator", "T3": "t3-photo-screening-face-blur", "T4": "t4-care-plan-eval-knowledge-base", "T5": "t5-sbar-handover-assistant", "T6": "t6-multilingual-care-assistant", "T7": "t7-smart-drinking-cup", "T8": "t8-one-click-event-recorder", "T9": "t9-rfid-attendance-fall-alert", "T10": "t10-posture-reminder", "T11": "t11-step-rehab-game", "T12": "t12-community-elderly-non-video-activity-sensing", "T13": "t13-measurement-dashboard-report", "A組": "group-a-care-record-handover", "B組": "group-b-drinking-toileting-tracker", "C組": "group-c-step-rehab-report", "D組": "group-d-eval-knowledge-lesson", "E組": "group-e-community-activity-sensing"};
@@ -85,7 +85,7 @@ function openDetail(i){
   document.getElementById("dDesc").textContent=t[2];
   document.getElementById("dFeat").innerHTML=t[4].map(f=>`<li>${f}</li>`).join("");
   document.getElementById("dBadge").textContent=t[3];
-  document.getElementById("dDl").href="https://github.com/tsengmo/"+REPOS[t[0]]+"/releases/latest";
+  const dl="https://github.com/tsengmo/rainforest-showcase/releases/download/v1.1.0/"+REPOS[t[0]]+"-1.3.0";document.getElementById("dApk").href=dl+"-android.apk";document.getElementById("dExe").href=dl+"-win-x64.exe";
   document.getElementById("dDash").href="topics/"+t[0].toLowerCase().replace("組","")+"/";
   history.replaceState(null,"","#"+encodeURIComponent(t[0]));
   if(!dlg.open) dlg.showModal();
