@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Muscle Training Game · IPITEx 2027</title>
-<meta name="theme-color" content="#1B1F3B">
+<meta name="theme-color" content="#0f1a14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,6 +16,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<style id="showcase-theme">
+/* ---- 與展示首頁一致的外框（遊戲場景本身不動） ---- */
+:root{--sky-deep:#0f1a14;--sky-mid:#123324;--panel-bg:rgba(24,40,32,.94);--font-body:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color-scheme:dark}
+body>div[style*="position:fixed"]{background:linear-gradient(160deg,#123324,#0f1a14)!important;color:#9db8a8!important;border-bottom:1px solid #2a4034;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body>div[style*="position:fixed"] a{color:#4ade80!important;font-weight:700;text-decoration:none;border:1px solid #4ade80;border-radius:999px;padding:.05rem .7rem;margin-left:.4rem}
+body>div[style*="position:fixed"] a:hover{background:#4ade80;color:#06280f!important}
+.card{background:#182820;border:1px solid #2a4034;border-radius:1rem}
+.card h3{color:#4ade80}
+</style>
 </head>
 <body><div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#123524;color:#d8ffe9;text-align:center;padding:6px;font-size:13px">115 展示 · 模擬展示資料 · <a href="../../" style="color:#8ff5bd">回展示首頁</a></div><div style="height:30px"></div>
 

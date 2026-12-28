@@ -216,6 +216,88 @@ body{max-width:none!important;width:100%;overflow-x:clip;font-size:clamp(16.5px,
   .app-main div[id$="Fields"]>label:has(>input){flex:1 1 100%}
 }
 </style>
+<style id="showcase-theme">
+/* ---- 與展示首頁一致：深綠底／卡片／字體／頂欄（僅外觀覆寫，不動功能） ---- */
+:root{--bg:#0f1a14;--card:#182820;--ink:#e8f2ec;--muted:#9db8a8;--accent:#4ade80;--accent-dark:#22c55e;--accent-soft:rgba(74,222,128,.14);--line:#2a4034;--radius:1rem;--shadow:0 2px 10px rgba(0,0,0,.25);color-scheme:dark}
+body{background:var(--bg)!important;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif!important;line-height:1.6}
+/* 頂欄：模擬展示＋回首頁 */
+body>div[style*="position:fixed"]{background:linear-gradient(160deg,#123324,#0f1a14)!important;color:var(--muted)!important;border-bottom:1px solid var(--line);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body>div[style*="position:fixed"] a{color:var(--accent)!important;font-weight:700;text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:.05rem .7rem;margin-left:.4rem}
+body>div[style*="position:fixed"] a:hover{background:var(--accent);color:#06280f!important}
+/* 頁首 */
+.app-header{background:linear-gradient(160deg,#123324,#0f1a14);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+.app-icon{background:var(--card);border:1px solid var(--line)}
+.app-icon svg{stroke:var(--accent)}
+.app-sub{color:var(--muted);opacity:1}
+.app-badge{background:transparent;border:1px solid var(--line);color:var(--muted)}
+/* 卡片與文字 */
+.app-main{color:var(--ink)}
+.app-main .card,.app-main .panel{background:var(--card);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);color:var(--ink)}
+.app-main .card .card,.app-main .panel .card{background:#12241a}
+.app-main h1,.app-main h2,.app-main h3{color:var(--ink)}
+.app-main h2{border-left:4px solid var(--accent)}
+.app-main .muted,.app-main .meta,.app-main .hint,.app-main .sub,.app-main .subtitle{color:var(--muted)}
+.app-main label{color:var(--ink)}
+.app-main a{color:var(--accent)}
+.app-main hr{border:none;border-top:1px solid var(--line)}
+.app-main .ii{background:var(--accent-soft);color:var(--accent)}
+.app-main .stat,.app-main .count{background:#12241a;border:1px solid var(--line);border-radius:1rem;color:var(--ink)}
+.app-main .stat strong,.app-main .big{color:var(--accent)}
+/* 提示框（保留語意色，深色版） */
+.app-main .note,.app-main .info,.app-main .sim{background:rgba(74,222,128,.08);border-left:4px solid var(--accent);border-radius:10px;color:var(--ink)}
+.app-main .warn,.app-main .notice,.app-main .banner,.app-main .callout{background:rgba(245,158,11,.12);border-left:4px solid #f59e0b;border-radius:10px;color:var(--ink)}
+.app-main .disclaimer{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);border-left:4px solid #f59e0b;border-radius:10px;color:#fcd34d}
+.app-main .output,.app-main .result,.app-main .draft{background:#0a120d;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.app-main .output h3{color:var(--accent)}
+/* 狀態標籤 */
+.app-main .badge{border:1px solid var(--line);color:var(--muted)}
+.app-main .badge-ok,.app-main .normal{background:rgba(74,222,128,.16);color:#86efac;border-color:rgba(74,222,128,.4)}
+.app-main .badge-urgent,.app-main .alert{background:rgba(248,113,113,.16);color:#fca5a5;border-color:rgba(248,113,113,.4)}
+.app-main .badge-draft,.app-main .waiting,.app-main .warmup{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.4)}
+.app-main .badge-info,.app-main .demo{background:rgba(96,165,250,.16);color:#93c5fd;border-color:rgba(96,165,250,.4)}
+.app-main .urgent{color:#fca5a5}
+/* 按鈕：主按鈕 accent、次要 ghost（同首頁 .btn/.btn.ghost） */
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#06280f;border:1px solid var(--accent);border-radius:999px;font-weight:700;box-shadow:none}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button.secondary,.app-main button.ghost,.app-main button.btn-ghost,.app-main button.copy{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.app-main button.secondary:hover,.app-main button.ghost:hover,.app-main button.btn-ghost:hover,.app-main button.copy:hover{background:var(--accent);color:#06280f}
+.app-main button.warn{background:#dc2626;border-color:#dc2626;color:#fff}
+.app-main button .ii{background:rgba(6,40,15,.18);color:#06280f}
+.app-main button.secondary .ii,.app-main button.ghost .ii,.app-main button.btn-ghost .ii,.app-main button.copy .ii{background:var(--accent-soft);color:var(--accent)}
+.app-main button:disabled{opacity:.45;cursor:not-allowed}
+/* 表單 */
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main input[type=search],.app-main input[type=tel],.app-main input[type=email],.app-main select,.app-main textarea{color:var(--ink);background:#0a120d;border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main ::placeholder{color:var(--muted)}
+.app-main input[type=checkbox],.app-main input[type=radio]{accent-color:var(--accent)}
+.app-main fieldset{border:1px solid var(--line);border-radius:1rem}
+.app-main legend{color:var(--muted)}
+/* 表格／程式碼／進度 */
+.app-main th{background:var(--accent-soft);color:var(--ink);border-bottom:2px solid var(--accent)}
+.app-main td{border-bottom:1px solid var(--line);color:var(--ink)}
+.app-main pre{background:#0a120d;color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.app-main code{background:#0a120d;color:var(--accent);border-radius:.35rem}
+.app-main pre code{background:none;color:inherit}
+.app-main .bar,.app-main .progress-bar{background:#0a120d;border:1px solid var(--line)}
+.app-main .bar>div,.app-main .progress-fill{background:var(--accent)}
+.app-main details{border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;background:#12241a}
+.app-main summary{cursor:pointer;color:var(--accent);font-weight:700}
+.app-main dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:1.2rem}
+.app-main iframe{border:1px solid var(--line);border-radius:1rem}
+footer{color:var(--muted)}
+/* 補漏：表格／表單容器／零星元件與語意文字色 */
+h1,h2,h3{color:var(--ink)}
+.app-main table{background:transparent}
+.app-main form,.app-main fieldset{background:var(--card);border:1px solid var(--line);border-radius:1rem}
+.app-main .item-box{background:#12241a;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.app-main .pending{background:rgba(245,158,11,.16);color:#fcd34d}
+.app-main button.danger{background:transparent;color:#fca5a5;border:1px solid rgba(248,113,113,.5)}
+.app-main button.danger:hover{background:#dc2626;color:#fff}
+.app-main .example{color:var(--muted)}
+.app-main .tag{color:#93c5fd}
+.app-main .ok{color:#86efac}
+.app-main .high,.app-main .drop,.app-main .overdue,.app-main .review,.app-main .low-bat{color:#fca5a5}
+</style>
 </head>
 <body><div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#123524;color:#d8ffe9;text-align:center;padding:6px;font-size:13px">115 展示 · 模擬展示資料 · <a href="../../" style="color:#8ff5bd">回展示首頁</a></div><div style="height:30px"></div>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 38h8V30h8v-8h8V14h8"/><path d="M8 38V30M16 30V22M24 22V14"/></svg></div><div class="app-titles"><div class="app-name">C組 踏階復健遊戲 ＋ 成效報告</div><div class="app-sub">115 智慧雨林人才培育計畫 · C組</div></div><span class="app-badge">Muscle Training Game · T11＋T13</span></header>
