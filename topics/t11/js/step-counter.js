@@ -105,6 +105,7 @@
         log('已連線至 ' + BROKER + '，訂閱 ' + TOPIC, '系統');
       });
       client.on('message', function (topic, message) {
+        if (window.__showcaseMode === 'sim' && message.toString().indexOf('WIFI_') !== 0) return; /* 模擬模式不吃真訊號 */
         if (message.toString().indexOf('WIFI_') === 0) return; // Wi-Fi 設定回覆，非踏階數據
         try {
           var data = JSON.parse(message.toString());

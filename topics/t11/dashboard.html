@@ -298,7 +298,7 @@ h1,h2,h3{color:var(--ink)}
 .app-main .high,.app-main .drop,.app-main .overdue,.app-main .review,.app-main .low-bat{color:#fca5a5}
 </style>
 </head>
-<body><div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#123524;color:#d8ffe9;text-align:center;padding:6px;font-size:13px">115 展示 · 模擬模式（預設）· 假資料即時更新 · <a href="../../" style="color:#8ff5bd">回展示首頁</a></div><div style="height:30px"></div>
+<body><div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#123524;color:#d8ffe9;text-align:center;padding:6px;font-size:13px">115 展示 · 模擬展示模式 · <a href="../../" style="color:#8ff5bd">回展示首頁</a></div><div style="height:30px"></div>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="18" cy="26" rx="7" ry="11" transform="rotate(-18 18 26)"/><ellipse cx="31" cy="20" rx="7" ry="11" transform="rotate(14 31 20)"/><circle cx="13" cy="13" r="2"/><circle cx="18" cy="11" r="2"/><circle cx="27" cy="7" r="2"/><circle cx="32" cy="9" r="2"/></svg></div><div class="app-titles"><div class="app-name">T11 踏階復健遊戲：踏階計數與反應時間</div><div class="app-sub">115 智慧雨林人才培育計畫 · T11</div></div><span class="app-badge">MQTT 即時儀表板</span></header>
 <main class="app-main">
   <div class="card">
@@ -414,38 +414,107 @@ h1,h2,h3{color:var(--ink)}
   });
 })();
 </script>
-<script id="showcase-sim">
-/* 115 展示模擬模式（預設開啟）：假資料即時更新，非真實感測/個案資料 */
+
+<script id="showcase-mode">
+/* 115 展示：模擬/實機切換（比照 T12+E 研討會 showcase 上半部工具列）
+   預設模擬：假資料進原儀表板欄位；切實機：停假資料、欄位回復等待狀態，等真訊號/手動輸入。 */
 (function(){
- var M=[["踏階次數", 86, 2, "次", 0, "inc"], ["節奏", 72, 4, "步/分", 0, "walk"], ["反應時間", 640, 40, "ms", 0, "walk"]], vals=M.map(function(m){return m[1]}), tick=0;
- function clickId(id){var e=document.getElementById(id); if(e)e.click();}
- var bar=document.createElement('section');
- bar.setAttribute('aria-label','模擬模式即時假資料');
- bar.style.cssText='max-width:1100px;margin:14px auto;padding:14px 18px;background:#182820;border:1px solid #2a4034;border-radius:1rem;color:#e6f4ec;font-family:"Noto Sans TC",sans-serif;box-sizing:border-box';
- bar.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><strong>● 模擬模式（預設）</strong><span style="opacity:.8;font-size:13px">假資料每 2 秒更新 · 非真實資料 · <span data-sim-time></span></span></div>'
-  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px">'
-  +M.map(function(m,i){return '<div style="background:#0f1a14;border:1px solid #2a4034;border-radius:.75rem;padding:10px 12px"><div style="font-size:13px;opacity:.8">'+m[0]+'（模擬）</div><div style="font-size:26px;font-weight:700;color:#4ade80"><span data-sim-v="'+i+'">'+m[1]+'</span><small style="font-size:13px"> '+m[3]+'</small></div></div>'}).join('')
-  +'</div><canvas data-sim-chart width="900" height="70" style="width:100%;height:70px;margin-top:10px"></canvas>';
- var anchor=document.querySelector('.app-main, main, .wrap, .container')||document.body;
- if(anchor===document.body){anchor.insertBefore(bar,anchor.children[2]||null);}else{anchor.insertBefore(bar,anchor.firstChild);}
- var hist=vals.map(function(){return []});
- function draw(){var c=bar.querySelector('[data-sim-chart]'); if(!c||!c.getContext)return; var x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
-   ['#4ade80','#93c5fd','#fbbf24'].forEach(function(col,i){var h=hist[i]; if(h.length<2)return; var mn=Math.min.apply(null,h),mx=Math.max.apply(null,h),rg=(mx-mn)||1;
-   x.beginPath(); x.strokeStyle=col; x.lineWidth=2; h.forEach(function(v,j){var px=j/(Math.max(h.length,20)-1)*c.width, py=c.height-6-((v-mn)/rg)*(c.height-14); j?x.lineTo(px,py):x.moveTo(px,py);}); x.stroke();});}
- function step(){tick++;
-   M.forEach(function(m,i){var d=(Math.random()*2-1)*m[2];
-     if(m[5]==='inc') vals[i]+=Math.abs(d)*0.7; else vals[i]+=d;
-     if(m[3]==='%') vals[i]=Math.max(0,Math.min(100,vals[i]));
-     if(vals[i]<0)vals[i]=Math.abs(vals[i]);
-     hist[i].push(vals[i]); if(hist[i].length>30)hist[i].shift();
-     var el=bar.querySelector('[data-sim-v="'+i+'"]'); if(el)el.textContent=vals[i].toFixed(m[4]);});
-   var t=bar.querySelector('[data-sim-time]'); if(t)t.textContent='更新 '+new Date().toLocaleTimeString('zh-TW');
-   draw();
-   
- }
- // 感測組原生模擬不要每 2 秒洗版：改由下方 interval 控制
- setTimeout(function(){  },500);
- step(); setInterval(step,2000);
+"use strict";
+var CFG = {
+ liveLabel:'即時感測模式（MQTT）',
+ simInfo:'模擬踏階數據自動產生中，現場無硬體也可展示（非真實資料）',
+ liveInfo:'實機模式：已停模擬假資料，已連線等待踏階上傳（topic: t11/step，每 5 秒）',
+ tickMs:2000,
+ tick:function(H){var S=H.S; S.steps=S.steps===undefined?86:S.steps+1;
+   var limbs=['左手','右手','左腳','右腳'], side=limbs[S.steps%4]+'（模擬示意）';
+   var gap=(0.8+Math.random()*0.7).toFixed(1);
+   function q(n){return document.querySelector('[data-sc="'+n+'"]');}
+   function put(n,v){var e=q(n); if(e)e.textContent=v;}
+   put('steps',S.steps); put('steps2',S.steps); put('gap',gap);
+   put('pace',Math.round(60/parseFloat(gap))); put('side',side); put('lastTime',H.now());
+   put('status','模擬演示中（非真實資料）');},
+ startLive:function(H){H.S.steps=undefined;
+   function put(n,v){var e=document.querySelector('[data-sc="'+n+'"]'); if(e)e.textContent=v;}
+   put('steps','--'); put('steps2','--'); put('gap','--'); put('pace','--');
+   put('side','--'); put('lastTime','--'); put('status','已連線，等待踏階上傳（每 5 秒）...');}
+};
+var S = {};
+function $(id){return document.getElementById(id);}
+function setText(id,v){var e=$(id); if(e)e.textContent=v;}
+function clickId(id){var e=$(id); if(e)e.click();}
+function now(){return new Date().toLocaleTimeString('zh-TW');}
+function clearInputs(keep){
+  keep=keep||[];
+  document.querySelectorAll('main input, main textarea').forEach(function(e){
+    if(keep.indexOf(e.id)>=0) return;
+    if(e.type==='checkbox'||e.type==='radio'){e.checked=false;}
+    else if(e.type!=='file'){e.value='';}
+  });
+}
+function clearOutputs(ids){(ids||[]).forEach(function(id){var e=$(id); if(e){e.textContent='';}});}
+var H={$:$,setText:setText,clickId:clickId,now:now,clearInputs:clearInputs,clearOutputs:clearOutputs,S:S};
+
+var style=document.createElement('style');
+style.id='showcase-mode-style';
+style.textContent=
+ '.showcase-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1100px;margin:14px auto 4px;padding:10px 12px;background:#182820;border:1px solid #2a4034;border-radius:1rem;color:#e6f4ec;font-family:"Noto Sans TC",sans-serif;box-sizing:border-box}'
+ +'.showcase-toolbar .mode-btn{appearance:none;border:1px solid #2a4034;background:#0f1a14;color:#cfe8d8;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}'
+ +'.showcase-toolbar .mode-btn.active{background:#4ade80;border-color:#4ade80;color:#0f1a14}'
+ +'.showcase-toolbar .conn{flex:1 1 220px;font-size:13.5px;opacity:.85;line-height:1.5}'
+ +'@media(max-width:560px){.showcase-toolbar .mode-btn{flex:1}}';
+document.head.appendChild(style);
+
+var bar=document.createElement('div');
+bar.className='showcase-toolbar';
+bar.setAttribute('role','group');
+bar.setAttribute('aria-label','模擬與實機模式切換');
+bar.innerHTML='<button type="button" class="mode-btn active" data-showcase-mode="sim">模擬展示模式</button>'
+ +'<button type="button" class="mode-btn" data-showcase-mode="live">'+(CFG.liveLabel||'實機模式')+'</button>'
+ +'<span class="conn" data-showcase-conn></span>';
+if(CFG.overlay){
+  bar.style.cssText='position:fixed;top:36px;left:50%;transform:translateX(-50%);z-index:99998;width:min(94vw,640px);margin:0;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+  document.body.appendChild(bar);
+}else{
+  var anchor=document.querySelector('main.app-main, main, .wrap, .container')||document.body;
+  if(anchor===document.body){anchor.insertBefore(bar,anchor.children[2]||null);}
+  else{anchor.insertBefore(bar,anchor.firstChild);}
+}
+var conn=bar.querySelector('[data-showcase-conn]');
+var timer=null, mode=null;
+function setStrip(m){
+  var strip=document.body.firstElementChild;
+  if(strip && strip.textContent.indexOf('115 展示')>=0){
+    strip.style.fontSize='12.5px';
+    if(strip.firstChild && strip.firstChild.nodeType===3){
+      strip.firstChild.nodeValue='115 展示 · '+(m==='sim'?'模擬展示模式':'實機模式')+' · ';
+    }
+  }
+}
+function setMode(m){
+  if(m===mode) return;
+  mode=m; window.__showcaseMode=m;
+  bar.querySelectorAll('.mode-btn').forEach(function(b){
+    var on=b.getAttribute('data-showcase-mode')===m;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(timer){clearInterval(timer); timer=null;}
+  setStrip(m);
+  if(m==='sim'){
+    conn.textContent=CFG.simInfo||'模擬數據自動產生中，現場無硬體也可展示（非真實資料）';
+    if(CFG.startSim)CFG.startSim(H);
+    if(CFG.tick){CFG.tick(H); timer=setInterval(function(){CFG.tick(H);},CFG.tickMs||2000);}
+  }else{
+    conn.textContent=CFG.liveInfo||'實機模式：已停模擬假資料，等待真實訊號';
+    if(CFG.startLive)CFG.startLive(H);
+  }
+}
+bar.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-showcase-mode]'):null;
+  if(b)setMode(b.getAttribute('data-showcase-mode'));
+});
+window.setShowcaseMode=setMode;
+setMode('sim');
 })();
 </script>
 </body>

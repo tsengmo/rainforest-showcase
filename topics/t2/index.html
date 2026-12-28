@@ -297,7 +297,7 @@ h1,h2,h3{color:var(--ink)}
 .app-main .high,.app-main .drop,.app-main .overdue,.app-main .review,.app-main .low-bat{color:#fca5a5}
 </style>
 </head>
-<body><div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#123524;color:#d8ffe9;text-align:center;padding:6px;font-size:13px">115 展示 · 模擬模式（預設）· 假資料即時更新 · <a href="../../" style="color:#8ff5bd">回展示首頁</a></div><div style="height:30px"></div>
+<body><div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#123524;color:#d8ffe9;text-align:center;padding:6px;font-size:13px">115 展示 · 模擬展示模式 · <a href="../../" style="color:#8ff5bd">回展示首頁</a></div><div style="height:30px"></div>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="3"/><path d="M18 8V5h12v3"/><path d="M16 20h16M16 27h10"/><path d="M33 30l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg></div><div class="app-titles"><div class="app-name">T2 活動紀錄草擬與分級活動教案生成</div><div class="app-sub">115 智慧雨林人才培育計畫 · T2</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
 <main class="app-main">
 <h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>T2 活動紀錄草擬與分級活動教案生成</h1>
@@ -553,38 +553,96 @@ a.click();
 URL.revokeObjectURL(a.href);
 });
 </script>
-<script id="showcase-sim">
-/* 115 展示模擬模式（預設開啟）：假資料即時更新，非真實感測/個案資料 */
+
+<script id="showcase-mode">
+/* 115 展示：模擬/實機切換（比照 T12+E 研討會 showcase 上半部工具列）
+   預設模擬：假資料進原儀表板欄位；切實機：停假資料、欄位回復等待狀態，等真訊號/手動輸入。 */
 (function(){
- var M=[["參與長輩", 14, 1, "人", 0, "walk"], ["活動完成率", 82, 3, "%", 0, "walk"], ["今日教案", 2, 1, "份", 0, "inc"]], vals=M.map(function(m){return m[1]}), tick=0;
- function clickId(id){var e=document.getElementById(id); if(e)e.click();}
- var bar=document.createElement('section');
- bar.setAttribute('aria-label','模擬模式即時假資料');
- bar.style.cssText='max-width:1100px;margin:14px auto;padding:14px 18px;background:#182820;border:1px solid #2a4034;border-radius:1rem;color:#e6f4ec;font-family:"Noto Sans TC",sans-serif;box-sizing:border-box';
- bar.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><strong>● 模擬模式（預設）</strong><span style="opacity:.8;font-size:13px">假資料每 2 秒更新 · 非真實資料 · <span data-sim-time></span></span></div>'
-  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px">'
-  +M.map(function(m,i){return '<div style="background:#0f1a14;border:1px solid #2a4034;border-radius:.75rem;padding:10px 12px"><div style="font-size:13px;opacity:.8">'+m[0]+'（模擬）</div><div style="font-size:26px;font-weight:700;color:#4ade80"><span data-sim-v="'+i+'">'+m[1]+'</span><small style="font-size:13px"> '+m[3]+'</small></div></div>'}).join('')
-  +'</div><canvas data-sim-chart width="900" height="70" style="width:100%;height:70px;margin-top:10px"></canvas>';
- var anchor=document.querySelector('.app-main, main, .wrap, .container')||document.body;
- if(anchor===document.body){anchor.insertBefore(bar,anchor.children[2]||null);}else{anchor.insertBefore(bar,anchor.firstChild);}
- var hist=vals.map(function(){return []});
- function draw(){var c=bar.querySelector('[data-sim-chart]'); if(!c||!c.getContext)return; var x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
-   ['#4ade80','#93c5fd','#fbbf24'].forEach(function(col,i){var h=hist[i]; if(h.length<2)return; var mn=Math.min.apply(null,h),mx=Math.max.apply(null,h),rg=(mx-mn)||1;
-   x.beginPath(); x.strokeStyle=col; x.lineWidth=2; h.forEach(function(v,j){var px=j/(Math.max(h.length,20)-1)*c.width, py=c.height-6-((v-mn)/rg)*(c.height-14); j?x.lineTo(px,py):x.moveTo(px,py);}); x.stroke();});}
- function step(){tick++;
-   M.forEach(function(m,i){var d=(Math.random()*2-1)*m[2];
-     if(m[5]==='inc') vals[i]+=Math.abs(d)*0.7; else vals[i]+=d;
-     if(m[3]==='%') vals[i]=Math.max(0,Math.min(100,vals[i]));
-     if(vals[i]<0)vals[i]=Math.abs(vals[i]);
-     hist[i].push(vals[i]); if(hist[i].length>30)hist[i].shift();
-     var el=bar.querySelector('[data-sim-v="'+i+'"]'); if(el)el.textContent=vals[i].toFixed(m[4]);});
-   var t=bar.querySelector('[data-sim-time]'); if(t)t.textContent='更新 '+new Date().toLocaleTimeString('zh-TW');
-   draw();
-   
- }
- // 感測組原生模擬不要每 2 秒洗版：改由下方 interval 控制
- setTimeout(function(){ clickId('btnExample'); },500);
- step(); setInterval(step,2000);
+"use strict";
+var CFG = {
+ liveLabel:'實機模式（手動輸入）',
+ simInfo:'模擬範例資料已載入原欄位，現場無硬體也可展示（非真實個案資料）',
+ liveInfo:'實機模式：已清除模擬範例，請手動輸入真實資料操作',
+ startSim:function(H){H.clickId('btnExample');},
+ startLive:function(H){H.clearInputs(); H.clearOutputs(['lessonOutput','recordOutput']);}
+};
+var S = {};
+function $(id){return document.getElementById(id);}
+function setText(id,v){var e=$(id); if(e)e.textContent=v;}
+function clickId(id){var e=$(id); if(e)e.click();}
+function now(){return new Date().toLocaleTimeString('zh-TW');}
+function clearInputs(keep){
+  keep=keep||[];
+  document.querySelectorAll('main input, main textarea').forEach(function(e){
+    if(keep.indexOf(e.id)>=0) return;
+    if(e.type==='checkbox'||e.type==='radio'){e.checked=false;}
+    else if(e.type!=='file'){e.value='';}
+  });
+}
+function clearOutputs(ids){(ids||[]).forEach(function(id){var e=$(id); if(e){e.textContent='';}});}
+var H={$:$,setText:setText,clickId:clickId,now:now,clearInputs:clearInputs,clearOutputs:clearOutputs,S:S};
+
+var style=document.createElement('style');
+style.id='showcase-mode-style';
+style.textContent=
+ '.showcase-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1100px;margin:14px auto 4px;padding:10px 12px;background:#182820;border:1px solid #2a4034;border-radius:1rem;color:#e6f4ec;font-family:"Noto Sans TC",sans-serif;box-sizing:border-box}'
+ +'.showcase-toolbar .mode-btn{appearance:none;border:1px solid #2a4034;background:#0f1a14;color:#cfe8d8;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}'
+ +'.showcase-toolbar .mode-btn.active{background:#4ade80;border-color:#4ade80;color:#0f1a14}'
+ +'.showcase-toolbar .conn{flex:1 1 220px;font-size:13.5px;opacity:.85;line-height:1.5}'
+ +'@media(max-width:560px){.showcase-toolbar .mode-btn{flex:1}}';
+document.head.appendChild(style);
+
+var bar=document.createElement('div');
+bar.className='showcase-toolbar';
+bar.setAttribute('role','group');
+bar.setAttribute('aria-label','模擬與實機模式切換');
+bar.innerHTML='<button type="button" class="mode-btn active" data-showcase-mode="sim">模擬展示模式</button>'
+ +'<button type="button" class="mode-btn" data-showcase-mode="live">'+(CFG.liveLabel||'實機模式')+'</button>'
+ +'<span class="conn" data-showcase-conn></span>';
+if(CFG.overlay){
+  bar.style.cssText='position:fixed;top:36px;left:50%;transform:translateX(-50%);z-index:99998;width:min(94vw,640px);margin:0;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+  document.body.appendChild(bar);
+}else{
+  var anchor=document.querySelector('main.app-main, main, .wrap, .container')||document.body;
+  if(anchor===document.body){anchor.insertBefore(bar,anchor.children[2]||null);}
+  else{anchor.insertBefore(bar,anchor.firstChild);}
+}
+var conn=bar.querySelector('[data-showcase-conn]');
+var timer=null, mode=null;
+function setStrip(m){
+  var strip=document.body.firstElementChild;
+  if(strip && strip.textContent.indexOf('115 展示')>=0){
+    strip.style.fontSize='12.5px';
+    if(strip.firstChild && strip.firstChild.nodeType===3){
+      strip.firstChild.nodeValue='115 展示 · '+(m==='sim'?'模擬展示模式':'實機模式')+' · ';
+    }
+  }
+}
+function setMode(m){
+  if(m===mode) return;
+  mode=m; window.__showcaseMode=m;
+  bar.querySelectorAll('.mode-btn').forEach(function(b){
+    var on=b.getAttribute('data-showcase-mode')===m;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(timer){clearInterval(timer); timer=null;}
+  setStrip(m);
+  if(m==='sim'){
+    conn.textContent=CFG.simInfo||'模擬數據自動產生中，現場無硬體也可展示（非真實資料）';
+    if(CFG.startSim)CFG.startSim(H);
+    if(CFG.tick){CFG.tick(H); timer=setInterval(function(){CFG.tick(H);},CFG.tickMs||2000);}
+  }else{
+    conn.textContent=CFG.liveInfo||'實機模式：已停模擬假資料，等待真實訊號';
+    if(CFG.startLive)CFG.startLive(H);
+  }
+}
+bar.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-showcase-mode]'):null;
+  if(b)setMode(b.getAttribute('data-showcase-mode'));
+});
+window.setShowcaseMode=setMode;
+setMode('sim');
 })();
 </script>
 </body>
