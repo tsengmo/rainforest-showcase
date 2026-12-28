@@ -50,9 +50,10 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
     <p>18 主題儀表板、APK、EXE 已完成連結與檔案完整性驗證（2026-12-28）。感測類主題（T7 智慧秤重杯墊、T9 RFID、T12 PIR 感測）中，T12/E 組 PIR 為實體硬體，其餘感測情境以模擬資料展示；韌體未逐一實機驗證的主題會在卡片上標示「模擬展示」。</p>
   </div>
 </main>
-<dialog id="detail" aria-labelledby="dTitle"><button class="close" id="dClose" aria-label="關閉">✕</button><div class="tag" id="dTag" style="color:var(--accent);font-weight:700"></div><h3 id="dTitle"></h3><p id="dDesc" style="color:var(--muted)"></p><ul id="dFeat"></ul><p><span class="badge" id="dBadge"></span></p><p><a class="btn" id="dDash" href="topics/t1/">開啟網頁儀表板</a> <a class="btn" href="https://github.com/tsengmo/rainforest-showcase/releases/latest">下載 APK／EXE</a></p><p style="color:var(--muted);font-size:.9rem">網頁儀表板為模擬展示，可直接操作；展示資料為模擬情境，實際照護判斷請以專業人員評估為準。</p></dialog>
+<dialog id="detail" aria-labelledby="dTitle"><button class="close" id="dClose" aria-label="關閉">✕</button><div class="tag" id="dTag" style="color:var(--accent);font-weight:700"></div><h3 id="dTitle"></h3><p id="dDesc" style="color:var(--muted)"></p><ul id="dFeat"></ul><p><span class="badge" id="dBadge"></span></p><p><a class="btn" id="dDash" href="topics/t1/">開啟網頁儀表板</a> <a class="btn ghost" id="dDl" href="#">下載本組 APK／EXE</a></p><p style="color:var(--muted);font-size:.9rem">網頁儀表板為模擬展示，可直接操作；展示資料為模擬情境，實際照護判斷請以專業人員評估為準。</p></dialog>
 <footer>115 智慧雨林人才計畫 · 樹德科技大學 · 展示頁（原始碼與計畫文件為私人保存）</footer>
 <script>
+const REPOS={"T1": "t1-care-record-assistant", "T2": "t2-activity-lesson-generator", "T3": "t3-photo-screening-face-blur", "T4": "t4-care-plan-eval-knowledge-base", "T5": "t5-sbar-handover-assistant", "T6": "t6-multilingual-care-assistant", "T7": "t7-smart-drinking-cup", "T8": "t8-one-click-event-recorder", "T9": "t9-rfid-attendance-fall-alert", "T10": "t10-posture-reminder", "T11": "t11-step-rehab-game", "T12": "t12-community-elderly-non-video-activity-sensing", "T13": "t13-measurement-dashboard-report", "A組": "group-a-care-record-handover", "B組": "group-b-drinking-toileting-tracker", "C組": "group-c-step-rehab-report", "D組": "group-d-eval-knowledge-lesson", "E組": "group-e-community-activity-sensing"};
 const topics=[
 ["T1","一次輸入多處輸出照顧紀錄助理","一筆照顧紀錄輸入，自動產出照顧日誌、護理紀錄、交班事項三份草稿。","儀表板＋APK＋EXE",["單次輸入、三份草稿同步產出","管理者確認後才定稿","減少重複抄寫與漏記"]],
 ["T2","活動紀錄草擬與分級活動教案生成","依長輩功能分級生成三段式活動教案與活動紀錄草稿。","模擬展示",["依功能分級調整難度","暖身／主活動／緩和三段式","活動後紀錄草稿"]],
@@ -84,6 +85,7 @@ function openDetail(i){
   document.getElementById("dDesc").textContent=t[2];
   document.getElementById("dFeat").innerHTML=t[4].map(f=>`<li>${f}</li>`).join("");
   document.getElementById("dBadge").textContent=t[3];
+  document.getElementById("dDl").href="https://github.com/tsengmo/"+REPOS[t[0]]+"/releases/latest";
   document.getElementById("dDash").href="topics/"+t[0].toLowerCase().replace("組","")+"/";
   history.replaceState(null,"","#"+encodeURIComponent(t[0]));
   if(!dlg.open) dlg.showModal();
